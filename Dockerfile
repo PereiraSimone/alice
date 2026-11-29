@@ -15,7 +15,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # Copia as dependências primeiro para aproveitar o cache do Docker
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-
 # Copia todo o código da aplicação
 COPY ./src ./src
 COPY ./soda_checks ./soda_checks

@@ -7,7 +7,7 @@ services:
     pull_policy: build
     container_name: alice_dq_framework_runner
     environment:
-      - PYTHONPATH=/app/src
+      - PYTHONPATH=/app:/app/src
     volumes:
       - ./data:/app/data
       - ./data_output:/app/data/output
