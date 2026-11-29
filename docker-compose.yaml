@@ -1,15 +1,25 @@
-version: '3.8'
-
 services:
-  dq_runner:
-    image: data-quality:latest
-    container_name: dq_framework_runner
-    command: 
-      - "python"
-      - "src/metrics_process/runner/trainner_runner.py"
-      - "--config-path"
-      - "/caminho/para/config.py"
-      - "--datasets"
-      - "operadoras"
-      - "--output-path"
-      - "/caminho/para/output"
+  alice-data-quality-framework:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: alice-data-quality:local
+    pull_policy: build
+    container_name: alice_dq_framework_runner
+    environment:
+      - PYTHONPATH=/app/src
+    volumes:
+      - ./data:/app/data
+      - ./data_output:/app/data/output
+    command:
+      - /bin/bash
+      - -c
+      - |
+        echo "Iniciando job A.L.I.C.E. de Data Quality..." && \
+        /opt/spark/bin/spark-submit \
+          --master "local[*]" \
+          /app/src/app_analyses.py \
+          --config-path /app/src/resources/datasets \
+          --datasets operadoras_saude_ativas \
+          --soda-checks-dir /app/soda_checks \
+          --output-path /app/data/output/execution_result

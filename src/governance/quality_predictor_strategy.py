@@ -1,25 +1,19 @@
-# metrics_process/governance/quality_predictor_strategy.py
-
 from abc import ABC, abstractmethod
 from typing import Any, Dict, List, Optional
 import pandas as pd
 from pyspark.sql import DataFrame, SparkSession
 from sklearn.ensemble import IsolationForest
 
-from metrics_process.governance.ml_service import MLService
+from src.governance.ml_service import MLService
 
 
 class BaseQualityPredictorStrategy(ABC):
-    """
-    Interface Strategy para preditores de qualidade de dados.
-    Permite incorporar novas bases e algoritmos de forma extensível
-    sem alterar o orquestrador ou o MLService.
-    """
+    """Interface Strategy para preditores de qualidade de dados de múltiplas bases."""
 
     @property
     @abstractmethod
     def dataset_name(self) -> str:
-        """Identificador lógico da base de dados (ex: 'cnpj_estabelecimentos')."""
+        """Identificador lógico da base de dados."""
 
     @property
     @abstractmethod
@@ -28,7 +22,7 @@ class BaseQualityPredictorStrategy(ABC):
 
     @abstractmethod
     def train(self, historical_metrics_df: Any) -> None:
-        """Treina o modelo preditivo sobre métricas históricas."""
+        """Treina o modelo sobre métricas históricas."""
 
     @abstractmethod
     def predict_anomalies(self, current_metrics_df: Any) -> Any:
@@ -36,10 +30,7 @@ class BaseQualityPredictorStrategy(ABC):
 
 
 class IsolationForestQualityStrategy(BaseQualityPredictorStrategy):
-    """
-    Estratégia baseada em Isolation Forest (scikit-learn / pandas) para
-    predição de anomalias de qualidade em métricas tabulares de snapshots.
-    """
+    """Estratégia baseada em Isolation Forest (scikit-learn / pandas)."""
 
     def __init__(
         self,
@@ -73,31 +64,27 @@ class IsolationForestQualityStrategy(BaseQualityPredictorStrategy):
         X = historical_metrics_df[self._feature_columns].dropna()
         if X.empty:
             raise ValueError(
-                f"[{self._dataset_name}] Dataset histórico sem linhas válidas após dropna nas features: {self._feature_columns}"
+                f"[{self._dataset_name}] Sem dados válidos para treino nas colunas: {self._feature_columns}"
             )
         self.model.fit(X)
 
     def predict_anomalies(self, current_metrics_df: pd.DataFrame) -> pd.DataFrame:
         result_df = current_metrics_df.copy()
         X = result_df[self._feature_columns].fillna(0)
-        # -1: anomalia prevista / risco de qualidade | 1: comportamento normal
         result_df[self.prediction_col] = self.model.predict(X)
         result_df[self.score_col] = self.model.decision_function(X)
         return result_df
 
 
 class SparkMLServiceAnomalyStrategy(BaseQualityPredictorStrategy):
-    """
-    Estratégia que delega a detecção multivariada de anomalias diretamente
-    ao MLService (PySpark MLlib / K-Means + IQR) para execução distribuída.
-    """
+    """Estratégia que delega detecção multivariada ao MLService (PySpark MLlib)."""
 
     def __init__(
         self,
         spark: SparkSession,
         dataset_key: str,
         features: List[str],
-        k: int = 5,
+        k: int = 3,
         iqr_multiplier: float = 1.5,
         ml_service: Optional[MLService] = None,
     ):
@@ -130,7 +117,7 @@ class SparkMLServiceAnomalyStrategy(BaseQualityPredictorStrategy):
     def predict_anomalies(self, current_metrics_df: DataFrame) -> DataFrame:
         if not self._is_fitted:
             raise RuntimeError(
-                f"[{self._dataset_name}] A estratégia SparkMLServiceAnomalyStrategy deve ser treinada antes da predição."
+                f"[{self._dataset_name}] Estratégia SparkMLServiceAnomalyStrategy precisa ser treinada antes da predição."
             )
         return self.ml_service.detect_anomalies_kmeans(
             df=current_metrics_df,
@@ -142,11 +129,7 @@ class SparkMLServiceAnomalyStrategy(BaseQualityPredictorStrategy):
 
 
 class CnpjQualityPredictor(IsolationForestQualityStrategy):
-    """
-    Estratégia concreta para a base oficial de Estabelecimentos do CNPJ (RFB),
-    preservando a interface original com Isolation Forest e suporte a outras bases
-    via QualityPredictorContext.
-    """
+    """Estratégia concreta para a base oficial de Estabelecimentos do CNPJ (RFB)."""
 
     DEFAULT_FEATURES = [
         "row_count",
@@ -163,7 +146,7 @@ class CnpjQualityPredictor(IsolationForestQualityStrategy):
         feature_columns: Optional[List[str]] = None,
     ):
         super().__init__(
-            dataset_key="cnpj",
+            dataset_key="cnpj_estabelecimentos",
             features=feature_columns or self.DEFAULT_FEATURES,
             contamination=contamination,
             random_state=random_state,
@@ -173,11 +156,7 @@ class CnpjQualityPredictor(IsolationForestQualityStrategy):
 
 
 class QualityPredictorContext:
-    """
-    Contexto / Registry do padrão Strategy para gerenciar preditores de múltiplas bases
-    (ex: cnpj_estabelecimentos, cnpj_empresas, cnpj_socios ou novas fontes futuras)
-    e integrar opcionalmente com o MLService do PySpark.
-    """
+    """Contexto / Registry para gerenciar estratégias de múltiplas bases e integrar ao MLService."""
 
     def __init__(
         self,
@@ -196,9 +175,8 @@ class QualityPredictorContext:
 
     def use_strategy(self, dataset_name: str) -> BaseQualityPredictorStrategy:
         if dataset_name not in self._strategies:
-            available = list(self._strategies.keys())
             raise KeyError(
-                f"Estratégia '{dataset_name}' não registrada. Disponíveis: {available}"
+                f"Estratégia '{dataset_name}' não registrada. Disponíveis: {list(self._strategies.keys())}"
             )
         self.active_strategy = self._strategies[dataset_name]
         return self.active_strategy
@@ -218,14 +196,8 @@ class QualityPredictorContext:
         column: str,
         bins: int = 10,
     ) -> float:
-        """
-        Ponte explícita para o MLService (PySpark) quando o contexto possui
-        SparkSession configurada, permitindo combinar predição de anomalias com PSI.
-        """
         if self.ml_service is None:
-            raise RuntimeError(
-                "MLService não inicializado: forneça 'spark' ou 'ml_service' ao QualityPredictorContext."
-            )
+            raise RuntimeError("MLService não inicializado: informe 'spark' ou 'ml_service'.")
         return self.ml_service.calculate_psi(
             df_current=df_current,
             df_baseline=df_baseline,
