@@ -1,20 +1,15 @@
 version: '3.8'
 
 services:
-  data-quality-framework:
-    build:
-      context: .
-      dockerfile: Dockerfile
+  dq_runner:
     image: data-quality:latest
     container_name: dq_framework_runner
-    volumes:
-      # Mapeia a pasta de dados local para dentro do container
-      - ./data:/app/data
-      # Mapeia a pasta de saída para vermos os resultados
-      - ./data_output:/app/data/output
-    command: >
-      /bin/bash -c "echo 'Iniciando job de Data Quality...' && /opt/spark/bin/spark-submit `
-        /app/src/app_analyses.py `
-        --config-path /app/src/resources/datatesets `
-        --datasets operadoras_saude_ativas `
-        --output-path /app/data/output/execution_result"
+    command: 
+      - "python"
+      - "src/metrics_process/runner/trainner_runner.py"
+      - "--config-path"
+      - "/caminho/para/config.py"
+      - "--datasets"
+      - "operadoras"
+      - "--output-path"
+      - "/caminho/para/output"
