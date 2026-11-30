@@ -1,0 +1,124 @@
+{
+  "framework": "A.L.I.C.E. (Adaptive Logic for Ingestion and Continuous Evaluation)",
+  "reference": "Monografia USP/PECE 2026 - Seção 4.2 Quadro 6 (Audit & Circuit-Breaker)",
+  "environment": "docker-local",
+  "timestamp_utc": "2026-11-30T18:36:22.859634+00:00",
+  "dataset": "cnpj_estabelecimentos",
+  "contract_path": "soda_checks/cnpj_estabelecimentos_checks.yaml",
+  "summary": {
+    "total_checks": 12,
+    "passed": 12,
+    "failed": 0,
+    "circuit_breaker_decision": "PASS (Promoção Liberada)"
+  },
+  "checks": [
+    {
+      "check_name": "O dataset de estabelecimentos CNPJ não pode estar vazio",
+      "column": "-",
+      "outcome": "PASS",
+      "value": 2.0,
+      "metric_execution_time_ms": 0.0,
+      "action": "ALLOW"
+    },
+    {
+      "check_name": "Não deve haver estabelecimento duplicado (CNPJ Básico + Ordem + DV)",
+      "column": "-",
+      "outcome": "PASS",
+      "value": 0.0,
+      "metric_execution_time_ms": 0.0,
+      "action": "ALLOW"
+    },
+    {
+      "check_name": "Validação de colunas e tipos do contrato oficial de CNPJ",
+      "column": "-",
+      "outcome": "PASS",
+      "value": 0.0,
+      "metric_execution_time_ms": 0.0,
+      "action": "ALLOW"
+    },
+    {
+      "check_name": "CNPJ Básico (8 primeiros dígitos/caracteres) é obrigatório",
+      "column": "cnpj_basico",
+      "outcome": "PASS",
+      "value": 0.0,
+      "metric_execution_time_ms": 0.0,
+      "action": "ALLOW"
+    },
+    {
+      "check_name": "Validação do CNPJ Básico (8 caracteres alfanuméricos/numéricos)",
+      "column": "cnpj_basico",
+      "outcome": "PASS",
+      "value": 0.0,
+      "metric_execution_time_ms": 0.0,
+      "action": "ALLOW"
+    },
+    {
+      "check_name": "CNPJ Ordem (4 caracteres do estabelecimento) é obrigatório",
+      "column": "cnpj_ordem",
+      "outcome": "PASS",
+      "value": 0.0,
+      "metric_execution_time_ms": 0.0,
+      "action": "ALLOW"
+    },
+    {
+      "check_name": "Validação do CNPJ Ordem (4 caracteres)",
+      "column": "cnpj_ordem",
+      "outcome": "PASS",
+      "value": 0.0,
+      "metric_execution_time_ms": 0.0,
+      "action": "ALLOW"
+    },
+    {
+      "check_name": "CNPJ DV (2 dígitos verificadores) é obrigatório",
+      "column": "cnpj_dv",
+      "outcome": "PASS",
+      "value": 0.0,
+      "metric_execution_time_ms": 0.0,
+      "action": "ALLOW"
+    },
+    {
+      "check_name": "Validação do CNPJ DV (2 dígitos numéricos)",
+      "column": "cnpj_dv",
+      "outcome": "PASS",
+      "value": 0.0,
+      "metric_execution_time_ms": 0.0,
+      "action": "ALLOW"
+    },
+    {
+      "check_name": "Situação cadastral é obrigatória",
+      "column": "situacao_cadastral",
+      "outcome": "PASS",
+      "value": 0.0,
+      "metric_execution_time_ms": 0.0,
+      "action": "ALLOW"
+    },
+    {
+      "check_name": "Situação cadastral deve pertencer ao domínio oficial (01, 02, 2, 03, 3, 04, 4, 08)",
+      "column": "situacao_cadastral",
+      "outcome": "PASS",
+      "value": 0.0,
+      "metric_execution_time_ms": 0.0,
+      "action": "ALLOW"
+    },
+    {
+      "check_name": "Identificador Matriz/Filial deve ser 1 (Matriz) ou 2 (Filial)",
+      "column": "identificador_matriz_filial",
+      "outcome": "PASS",
+      "value": 0.0,
+      "metric_execution_time_ms": 0.0,
+      "action": "ALLOW"
+    }
+  ],
+  "ml_predictive_monitoring": [
+    {
+      "row_count": 120.0,
+      "null_cnpj_basico_rate": 0.0,
+      "null_situacao_cadastral_rate": 0.0,
+      "invalid_format_rate": 0.0,
+      "duplicate_establishment_count": 0.0,
+      "anomaly_code": -1,
+      "anomaly_status": "ANOMALIA DETECTADA (Degradação severa / Desvio de padrão histórico)",
+      "anomaly_score": -0.0151
+    }
+  ]
+}

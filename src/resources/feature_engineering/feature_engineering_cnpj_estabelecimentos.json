@@ -1,0 +1,155 @@
+{
+  "dataset": "feature_store_cnpj_estabelecimentos",
+  "description": "Pipeline de ETL e Feature Engineering do framework A.L.I.C.E. para a base oficial de Estabelecimentos do CNPJ (Receita Federal).",
+  "source_path": "/app/data/cnpj_estabelecimentos.csv",
+  "format": ["csv"],
+  "options": {
+    "header": false,
+    "delimiter": ";",
+    "encoding": "ISO-8859-1"
+  },
+  "schema": {
+    "active": true,
+    "type": "json",
+    "path": "/app/src/resources/schemas/schema_cnpj_estabelecimentos.json"
+  },
+  "output_path": "/app/data/output/feature_store_cnpj_estabelecimentos",
+  "transformations": [
+    {
+      "method": "trim_columns",
+      "args": {
+        "columns": [
+          "cnpj_basico",
+          "cnpj_ordem",
+          "cnpj_dv",
+          "nome_fantasia",
+          "situacao_cadastral",
+          "uf"
+        ]
+      }
+    },
+    {
+      "method": "change_case",
+      "args": {
+        "case_type": "upper",
+        "columns": [
+          "cnpj_basico",
+          "cnpj_ordem",
+          "nome_fantasia",
+          "uf"
+        ]
+      }
+    },
+    {
+      "method": "apply_expressions",
+      "args": {
+        "expressions": {
+          "cnpj_basico": "lpad(cnpj_basico, 8, '0')",
+          "cnpj_ordem": "lpad(cnpj_ordem, 4, '0')",
+          "cnpj_dv": "lpad(cnpj_dv, 2, '0')",
+          "situacao_cadastral": "lpad(situacao_cadastral, 2, '0')",
+          "nr_cnpj_completo": "concat(lpad(cnpj_basico, 8, '0'), lpad(cnpj_ordem, 4, '0'), lpad(cnpj_dv, 2, '0'))"
+        }
+      }
+    },
+    {
+      "method": "deduplicate_by_key",
+      "args": {
+        "key": {
+          "partition_by_cols": [
+            "cnpj_basico",
+            "cnpj_ordem",
+            "cnpj_dv"
+          ],
+          "order_by_col": "data_situacao_cadastral",
+          "ascending": false
+        }
+      }
+    },
+    {
+      "method": "with_conditional_column",
+      "args": {
+        "new_col_name": "tp_estabelecimento",
+        "conditions": {
+          "identificador_matriz_filial == '1'": "MATRIZ",
+          "identificador_matriz_filial == '2'": "FILIAL"
+        },
+        "otherwise_value": "DESCONHECIDO"
+      }
+    },
+    {
+      "method": "with_conditional_column",
+      "args": {
+        "new_col_name": "ds_situacao_cadastral",
+        "conditions": {
+          "situacao_cadastral == '01'": "NULA",
+          "situacao_cadastral == '02'": "ATIVA",
+          "situacao_cadastral == '03'": "SUSPENSA",
+          "situacao_cadastral == '04'": "INAPTA",
+          "situacao_cadastral == '08'": "BAIXADA"
+        },
+        "otherwise_value": "OUTROS"
+      }
+    },
+    {
+      "method": "apply_expressions",
+      "args": {
+        "expressions": {
+          "ano_inicio_atividade": "year(to_date(data_inicio_atividade, 'yyyyMMdd'))"
+        }
+      }
+    },
+    {
+      "method": "add_window_aggregate",
+      "args": {
+        "new_col_name": "qt_estabelecimentos_por_ano_uf",
+        "agg_func": "count",
+        "agg_col": "nr_cnpj_completo",
+        "partition_by_cols": [
+          "ano_inicio_atividade",
+          "uf"
+        ]
+      }
+    },
+    {
+      "method": "hash_column",
+      "args": {
+        "new_col_name": "cnpj_hash",
+        "source_col": "nr_cnpj_completo"
+      }
+    },
+    {
+      "method": "drop_columns",
+      "args": {
+        "columns_to_drop": [
+          "ddd_fax",
+          "fax",
+          "complemento"
+        ]
+      }
+    }
+  ],
+  "validations": [
+    {
+      "active": true,
+      "validation_name": "Valida se a chave composta nr_cnpj_completo foi gerada e não tem nulos",
+      "validation_type": "DataCompleteness",
+      "metric": "percent_null_fields",
+      "column": "nr_cnpj_completo",
+      "threshold_fail": 0.0,
+      "alert_level": "CRITICAL"
+    },
+    {
+      "active": true,
+      "validation_name": "Valida formato alfanumérico de 14 posições em nr_cnpj_completo",
+      "validation_type": "DataValidity",
+      "metric": "regex_grip_percentage",
+      "column": "nr_cnpj_completo",
+      "args": {
+        "pattern": "^[A-Z0-9]{12}[0-9]{2}$"
+      },
+      "threshold_success": 100.0,
+      "alert_level": "CRITICAL"
+    }
+  ]
+}

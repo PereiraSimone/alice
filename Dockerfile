@@ -1,30 +1,25 @@
-# Use uma imagem base específica para consistência
 FROM apache/spark:3.4.0-python3
 
-# Define o usuário e o diretório de trabalho
 USER root
 WORKDIR /app
 
-# Instala dependências do sistema, se necessário
-# Adicione 'libsasl2-dev' para o pacote sasl e 'build-essential' para as ferramentas de compilação
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libsasl2-dev \
     build-essential \
     && rm -rf /var/lib/apt/lists/*
 
-# Copia as dependências primeiro para aproveitar o cache do Docker
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN python3 -m pip install --no-cache-dir --upgrade pip && \
+    python3 -m pip install --no-cache-dir -r requirements.txt && \
+    python3 -m pip install --no-cache-dir "pytest>=7.4.0" "scikit-learn>=1.3.0"
 
-# Copia todo o código da aplicação
 COPY ./src ./src
 COPY ./soda_checks ./soda_checks
 COPY ./data ./data
+COPY ./tests ./tests
 
-# Muda o dono dos arquivos para o usuário 'spark'
-RUN chown -R spark:spark /app
+ENV HOME="/tmp"
+ENV PYTHONPATH="/app:/app/src:${PYTHONPATH}"
 
-# Muda para o usuário não-root para segurança
+RUN mkdir -p /tmp/.soda && chown -R spark:spark /app /tmp/.soda
 USER spark
-
-# O comando de execução (ENTRYPOINT/CMD) será definido no docker-compose

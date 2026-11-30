@@ -1,20 +1,46 @@
-version: '3.8'
-
 services:
-  data-quality-framework:
+  alice-data-quality-framework:
     build:
       context: .
       dockerfile: Dockerfile
-    image: data-quality:latest
-    container_name: dq_framework_runner
+    image: alice-data-quality:local
+    pull_policy: build
+    container_name: alice_dq_framework_runner
+    environment:
+      - HOME=/tmp
+      - PYTHONPATH=/app:/app/src
+      - ALICE_DOCKER=1
     volumes:
-      # Mapeia a pasta de dados local para dentro do container
       - ./data:/app/data
-      # Mapeia a pasta de saída para vermos os resultados
       - ./data_output:/app/data/output
-    command: >
-      /bin/bash -c "echo 'Iniciando job de Data Quality...' && /opt/spark/bin/spark-submit `
-        /app/src/app_analyses.py `
-        --config-path /app/src/resources/datatesets `
-        --datasets operadoras_saude_ativas `
-        --output-path /app/data/output/execution_result"
+    command:
+      - /bin/bash
+      - -c
+      - |
+        echo "Iniciando job A.L.I.C.E. de Data Quality..." && \
+        /opt/spark/bin/spark-submit \
+          --master "local[*]" \
+          /app/src/app_analyses.py \
+          --config-path /app/src/resources/datasets \
+          --datasets cnpj_estabelecimentos \
+          --output-path /app/data/output/execution_result
+
+  alice-tests:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: alice-data-quality:local
+    pull_policy: build
+    container_name: alice_dq_test_suite
+    environment:
+      - HOME=/tmp
+      - PYTHONPATH=/app:/app/src
+      - ALICE_DOCKER=1
+    volumes:
+      - ./data_output:/app/data/output
+    command:
+      - /bin/bash
+      - -c
+      - |
+        echo "Executando cenários de testes fakes A.L.I.C.E. (PySpark + Soda Core + IsolationForest)..." && \
+        python3 -m pytest -v /app/tests/

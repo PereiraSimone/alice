@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>A.L.I.C.E. — Relatório de Evidências da Banca</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 32px; background: #f8fafc; color: #0f172a; }
+    .header { background: #0f172a; color: #f8fafc; padding: 24px; border-radius: 12px; margin-bottom: 24px; }
+    .header h1 { margin: 0 0 8px 0; font-size: 22px; }
+    .header p { margin: 4px 0; color: #cbd5e1; font-size: 13px; }
+    .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #15803d; color: #fff; font-weight: 700; font-size: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .kpi { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+    .kpi-label { font-size: 12px; color: #475569; margin-bottom: 6px; font-weight: 600; }
+    .kpi-val { font-size: 20px; font-weight: 700; color: #0f172a; }
+    .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; margin-bottom: 24px; overflow-x: auto; }
+    h2 { margin-top: 0; font-size: 16px; color: #1e293b; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { border-bottom: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; color: #334155; font-weight: 600; }
+    code { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; font-size: 11.5px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Framework A.L.I.C.E. — Relatório Automático de Evidências (Banca USP/PECE)</h1>
+    <p>Garantia de Qualidade e DataOps: Proposta de um Framework Adaptativo para Pipelines de Dados (Simone Pereira Pinto, USP/PECE 2026)</p>
+    <p>Execução UTC: 2026-11-30T18:35:20.484333+00:00 &nbsp;|&nbsp; Duração Total: 38.10s &nbsp;|&nbsp; <span class="badge">24/24 APROVADOS (100.0%)</span></p>
+  </div>
+
+  <div class="grid">
+    <div class="kpi"><div class="kpi-label">Total de Cenários</div><div class="kpi-val">24 (12 Positivos / 12 Negativos)</div></div>
+    <div class="kpi"><div class="kpi-label">Taxa de Sucesso</div><div class="kpi-val">100.0%</div></div>
+    <div class="kpi"><div class="kpi-label">Duração da Suíte</div><div class="kpi-val">38.10s</div></div>
+  </div>
+
+  <div class="card">
+    <h2>Cobertura por Camada da Pirâmide de Testes (Seção 2.4)</h2>
+    <div class="grid" style="margin-bottom:0;">
+      <div class='kpi'><div class='kpi-label'>Intermediário + Topo (Integração E2E)</div><div class='kpi-val'>2/2 PASS</div></div>
+<div class='kpi'><div class='kpi-label'>Base (Unitário / Sintaxe &amp; Estrutura)</div><div class='kpi-val'>2/2 PASS</div></div>
+<div class='kpi'><div class='kpi-label'>Base (Unitário / Configuration-as-Code)</div><div class='kpi-val'>2/2 PASS</div></div>
+<div class='kpi'><div class='kpi-label'>Intermediário (Contrato em Runtime)</div><div class='kpi-val'>4/4 PASS</div></div>
+<div class='kpi'><div class='kpi-label'>Intermediário (Schema Enforcement)</div><div class='kpi-val'>2/2 PASS</div></div>
+<div class='kpi'><div class='kpi-label'>Intermediário (Completude &amp; Circuit-Breaker)</div><div class='kpi-val'>2/2 PASS</div></div>
+<div class='kpi'><div class='kpi-label'>Intermediário (Dimensões de Qualidade)</div><div class='kpi-val'>2/2 PASS</div></div>
+<div class='kpi'><div class='kpi-label'>Intermediário (Consistência Cross-Field)</div><div class='kpi-val'>2/2 PASS</div></div>
+<div class='kpi'><div class='kpi-label'>Intermediário (Produtos Gold &amp; LGPD)</div><div class='kpi-val'>2/2 PASS</div></div>
+<div class='kpi'><div class='kpi-label'>Topo (Observabilidade &amp; Calibração ML)</div><div class='kpi-val'>2/2 PASS</div></div>
+<div class='kpi'><div class='kpi-label'>Topo (Monitoramento Contínuo &amp; ML)</div><div class='kpi-val'>2/2 PASS</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Matriz Detalhada de Evidências Executadas</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Teste</th>
+          <th>Polaridade</th>
+          <th>Camada da Pirâmide</th>
+          <th>Referência na Monografia</th>
+          <th>Cenário Validado</th>
+          <th>Tempo</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>test_sucesso_contrato_cnpj_alfanumerico_e_numerico</code></td><td>Positivo (Happy Path)</td><td>Intermediário + Topo (Integração E2E)</td><td>Seção 3.2 &amp; 4.2 (Soda Core + CnpjQualityPredictor)</td><td>Teste de Sucesso (Happy Path): - Valida registros aderentes ao contrato oficial de CNPJ (numérico legado e alfanumérico IN RFB 2.229/2024). - Confirma que o Soda Core não aciona falha (hasCheckFails == False). - Confirma que o QualityPredictorContext classifica lote saudável como normal (1).</td><td>12.886s</td><td style='font-weight:700;color:#15803d'>PASSED</td></tr>
+<tr><td><code>test_insucesso_contrato_cnpj_violacao_circuit_breaker</code></td><td>Negativo (Circuit-Breaker / Fail-Fast)</td><td>Intermediário + Topo (Integração E2E)</td><td>Seção 3.2 &amp; 4.2 (Soda Core + CnpjQualityPredictor)</td><td>Teste de Insucesso (Circuit-Breaker / Detecção de Anomalias): - Injeta violações críticas: cnpj_basico nulo, formato inválido no DV e situação cadastral fora do domínio. - Confirma que o Soda Core bloqueia a carga (hasCheckFails == True). - Confirma que o QualityPredictorContext detecta anomalia preditiva (-1) diante de degradação severa.</td><td>3.280s</td><td style='font-weight:700;color:#15803d'>PASSED</td></tr>
+<tr><td><code>test_01a_frente1_validacao_estrutural_contratos_positivo</code></td><td>Positivo (Happy Path)</td><td>Base (Unitário / Sintaxe &amp; Estrutura)</td><td>Seção 3.2.1 (Frente 1 — CI/CD Quality Gate)</td><td>[Positivo] Contratos YAML e JSON possuem sintaxe válida, sem cirílico e com chaves obrigatórias.</td><td>0.010s</td><td style='font-weight:700;color:#15803d'>PASSED</td></tr>
+<tr><td><code>test_01b_frente1_validacao_estrutural_contratos_negativo</code></td><td>Negativo (Circuit-Breaker / Fail-Fast)</td><td>Base (Unitário / Sintaxe &amp; Estrutura)</td><td>Seção 3.2.1 (Frente 1 — CI/CD Quality Gate)</td><td>[Negativo] Contrato YAML malformado (sem &#x27;checks for&#x27; ou com cirílico) e JSON incompleto são rejeitados.</td><td>0.001s</td><td style='font-weight:700;color:#15803d'>PASSED</td></tr>
+<tr><td><code>test_02a_cac_reprodutibilidade_ambientes_positivo</code></td><td>Positivo (Happy Path)</td><td>Base (Unitário / Configuration-as-Code)</td><td>Seção 2.5 (CaC: Reprodutibilidade &amp; Versionamento)</td><td>[Positivo] O mesmo contrato YAML aplicado em &#x27;dev&#x27; e &#x27;homolog&#x27; produz resultados idênticos.</td><td>2.260s</td><td style='font-weight:700;color:#15803d'>PASSED</td></tr>
+<tr><td><code>test_02b_cac_divergencia_configuracao_sem_versionamento_negativo</code></td><td>Negativo (Circuit-Breaker / Fail-Fast)</td><td>Base (Unitário / Configuration-as-Code)</td><td>Seção 2.5 (CaC: Reprodutibilidade &amp; Versionamento)</td><td>[Negativo] Simula desvio de configuração (regra mais restritiva sem CaC) gerando divergência entre ambientes.</td><td>1.498s</td><td style='font-weight:700;color:#15803d'>PASSED</td></tr>
+<tr><td><code>test_03a_poc_baseline_numerico_positivo</code></td><td>Positivo (Happy Path)</td><td>Intermediário (Contrato em Runtime)</td><td>Seção 3.3 (PoC — Baseline Numérico RFB)</td><td>[Positivo] Carga histórica exclusivamente numérica (14 posições) passa em todos os 12 checks.</td><td>1.160s</td><td style='font-weight:700;color:#15803d'>PASSED</td></tr>
+<tr><td><code>test_03b_poc_baseline_numerico_truncado_negativo</code></td><td>Negativo (Circuit-Breaker / Fail-Fast)</td><td>Intermediário (Contrato em Runtime)</td><td>Seção 3.3 (PoC — Baseline Numérico RFB)</td><td>[Negativo] CNPJ numérico truncado (6 dígitos em vez de 8 na raiz) é reprovado pela regex.</td><td>1.195s</td><td style='font-weight:700;color:#15803d'>PASSED</td></tr>
+<tr><td><code>test_04a_transicao_cnpj_alfanumerico_positivo</code></td><td>Positivo (Happy Path)</td><td>Intermediário (Contrato em Runtime)</td><td>Seção 3.3 / IN RFB nº 2.229/2024 (CNPJ Alfanumérico)</td><td>[Positivo] Coexistência de CNPJs numéricos e alfanuméricos higienizados como STRING passa sem perdas.</td><td>1.276s</td><td style='font-weight:700;color:#15803d'>PASSED</td></tr>
+<tr><td><code>test_04b_transicao_cnpj_alfanumerico_cast_bigint_destrutivo_negativo</code></td><td>Negativo (Circuit-Breaker / Fail-Fast)</td><td>Intermediário (Contrato em Runtime)</td><td>Seção 3.3 / IN RFB nº 2.229/2024 (CNPJ Alfanumérico)</td><td>[Negativo] Simula o bug de cast(&#x27;bigint&#x27;) na Silver: CNPJ alfanumérico vira NULL e aciona Circuit-Breaker.</td><td>1.394s</td><td style='font-weight:700;color:#15803d'>PASSED</td></tr>
+<tr><td><code>test_05a_schema_enforcement_tipagem_string_positivo</code></td><td>Positivo (Happy Path)</td><td>Intermediário (Schema Enforcement)</td><td>Seção 4.0 (Experimento de Regressão — Tipagem BIGINT vs STRING)</td><td>[Positivo] Tabela com cnpj_basico tipado como STRING é aprovada pelo Schema Enforcement.</td><td>0.073s</td><td style='font-weight:700;color:#15803d'>PASSED</td></tr>
+<tr><td><code>test_05b_schema_enforcement_tipagem_inteiro_legada_negativo</code></td><td>Negativo (Circuit-Breaker / Fail-Fast)</td><td>Intermediário (Schema Enforcement)</td><td>Seção 4.0 (Experimento de Regressão — Tipagem BIGINT vs STRING)</td><td>[Negativo] Tabela legada com cnpj_basico tipado como BIGINT falha no Schema Enforcement.</td><td>0.073s</td><td style='font-weight:700;color:#15803d'>PASSED</td></tr>
+<tr><td><code>test_06a_completude_chaves_criticas_positivo</code></td><td>Positivo (Happy Path)</td><td>Intermediário (Completude &amp; Circuit-Breaker)</td><td>Seção 4.1 / Quadro 6 (Reprodução PR #3 — cnpj_basico nulo)</td><td>[Positivo] Lote sem valores nulos nas chaves críticas passa na dimensão de Completude.</td><td>0.827s</td><td style='font-weight:700;color:#15803d'>PASSED</td></tr>
+<tr><td><code>test_06b_reproducao_pr3_quadro6_cnpj_nulo_negativo</code></td><td>Negativo (Circuit-Breaker / Fail-Fast)</td><td>Intermediário (Completude &amp; Circuit-Breaker)</td><td>Seção 4.1 / Quadro 6 (Reprodução PR #3 — cnpj_basico nulo)</td><td>[Negativo] 1 único registro nulo em cnpj_basico (caso PR #3 / Quadro 6) aciona Circuit-Breaker.</td><td>0.958s</td><td style='font-weight:700;color:#15803d'>PASSED</td></tr>
+<tr><td><code>test_07a_unicidade_validade_dominio_e_razoabilidade_positivo</code></td><td>Positivo (Happy Path)</td><td>Intermediário (Dimensões de Qualidade)</td><td>Seção 2.3 (Unicidade, Validade, Razoabilidade)</td><td>[Positivo] Lote não-vazio, único, com DV numérico e códigos oficiais RFB passa integralmente.</td><td>0.747s</td><td style='font-weight:700;color:#15803d'>PASSED</td></tr>
+<tr><td><code>test_07b_unicidade_validade_dominio_e_razoabilidade_negativo</code></td><td>Negativo (Circuit-Breaker / Fail-Fast)</td><td>Intermediário (Dimensões de Qualidade)</td><td>Seção 2.3 (Unicidade, Validade, Razoabilidade)</td><td>[Negativo] Carga vazia (row_count=0) e lote com duplicidade, DV alfabético e domínios inválidos falham.</td><td>2.657s</td><td style='font-weight:700;color:#15803d'>PASSED</td></tr>
+<tr><td><code>test_08a_consistencia_cross_field_e_integridade_referencial_positivo</code></td><td>Positivo (Happy Path)</td><td>Intermediário (Consistência Cross-Field)</td><td>Seção 2.3 (Consistência &amp; Integridade Referencial)</td><td>[Positivo] 100% dos estabelecimentos possuem empresa pai e datas consistentes.</td><td>0.767s</td><td style='font-weight:700;color:#15803d'>PASSED</td></tr>
+<tr><td><code>test_08b_consistencia_cross_field_e_registros_orfaos_negativo</code></td><td>Negativo (Circuit-Breaker / Fail-Fast)</td><td>Intermediário (Consistência Cross-Field)</td><td>Seção 2.3 (Consistência &amp; Integridade Referencial)</td><td>[Negativo] Detecta estabelecimento órfão sem empresa correspondente e data de situação anterior à abertura.</td><td>0.622s</td><td style='font-weight:700;color:#15803d'>PASSED</td></tr>
+<tr><td><code>test_09a_produtos_gold_360_qsa_lgpd_e_score_pj_positivo</code></td><td>Positivo (Happy Path)</td><td>Intermediário (Produtos Gold &amp; LGPD)</td><td>Seção 3.4.2 Quadro 4 &amp; 3.4.3 Quadro 5 (360, QSA LGPD, Score PJ)</td><td>[Positivo] Os 3 produtos Gold contratados passam em regex 14 dígitos, SHA-256 LGPD e domínios de risco.</td><td>0.746s</td><td style='font-weight:700;color:#15803d'>PASSED</td></tr>
+<tr><td><code>test_09b_produtos_gold_violacao_lgpd_e_score_invalido_negativo</code></td><td>Negativo (Circuit-Breaker / Fail-Fast)</td><td>Intermediário (Produtos Gold &amp; LGPD)</td><td>Seção 3.4.2 Quadro 4 &amp; 3.4.3 Quadro 5 (360, QSA LGPD, Score PJ)</td><td>[Negativo] CPF exposto sem hash SHA-256 no QSA e categoria de risco inválida no Score PJ são bloqueados.</td><td>0.854s</td><td style='font-weight:700;color:#15803d'>PASSED</td></tr>
+<tr><td><code>test_10a_observabilidade_e_calibracao_ml_positivo</code></td><td>Positivo (Happy Path)</td><td>Topo (Observabilidade &amp; Calibração ML)</td><td>Seção 3.2.2 (Frente 2 — RandomForest sobre logs Soda Core)</td><td>[Positivo] Logs do Soda Core são convertidos em DataFrame estruturado e calibrados via RandomForest.</td><td>4.352s</td><td style='font-weight:700;color:#15803d'>PASSED</td></tr>
+<tr><td><code>test_10b_observabilidade_predicao_sem_treino_previo_negativo</code></td><td>Negativo (Circuit-Breaker / Fail-Fast)</td><td>Topo (Observabilidade &amp; Calibração ML)</td><td>Seção 3.2.2 (Frente 2 — RandomForest sobre logs Soda Core)</td><td>[Negativo] Invocar predict_accuracy() antes de train_model() falha de forma explícita (fail-fast).</td><td>0.040s</td><td style='font-weight:700;color:#15803d'>PASSED</td></tr>
+<tr><td><code>test_11a_monitoramento_continuo_isolation_forest_lote_saudavel_positivo</code></td><td>Positivo (Happy Path)</td><td>Topo (Monitoramento Contínuo &amp; ML)</td><td>Seção 3.2.2 / 4.2 (IsolationForest — Detecção de Anomalias)</td><td>[Positivo] Lote saudável com volumetria e taxas compatíveis com o histórico recebe classe normal (1).</td><td>0.226s</td><td style='font-weight:700;color:#15803d'>PASSED</td></tr>
+<tr><td><code>test_11b_monitoramento_continuo_isolation_forest_lote_degradado_negativo</code></td><td>Negativo (Circuit-Breaker / Fail-Fast)</td><td>Topo (Monitoramento Contínuo &amp; ML)</td><td>Seção 3.2.2 / 4.2 (IsolationForest — Detecção de Anomalias)</td><td>[Negativo] Lote degradado (queda volumétrica + alta taxa de nulos/erros) é sinalizado como anomalia (-1).</td><td>0.200s</td><td style='font-weight:700;color:#15803d'>PASSED</td></tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

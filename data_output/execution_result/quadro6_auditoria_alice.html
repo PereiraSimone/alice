@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>A.L.I.C.E. — Auditoria Quadro 6 (cnpj_estabelecimentos)</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 32px; color: #1f2937; background: #f8fafc; }
+    .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 24px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    h1 { margin-top: 0; font-size: 22px; color: #0f172a; }
+    h2 { font-size: 16px; color: #1e293b; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; color: #fff; font-weight: 700; font-size: 12px; background: #15803d; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+    th, td { border-bottom: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; }
+    th { background: #f1f5f9; color: #334155; font-weight: 600; }
+    code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>A.L.I.C.E. — Log de Auditoria &amp; Circuit-Breaker (Quadro 6)</h1>
+    <p><strong>Referência:</strong> Monografia USP/PECE 2026 - Seção 4.2 Quadro 6 (Audit &amp; Circuit-Breaker)</p>
+    <p><strong>Ambiente:</strong> <code>docker-local</code> | <strong>Dataset:</strong> <code>cnpj_estabelecimentos</code> | <strong>Contrato:</strong> <code>soda_checks/cnpj_estabelecimentos_checks.yaml</code></p>
+    <p><strong>Timestamp (UTC):</strong> 2026-11-30T18:36:22.859634+00:00</p>
+    <p><strong>Decisão:</strong> <span class="badge">PASS (Promoção Liberada)</span> &nbsp; (Total: 12 | PASS: 12 | FAIL: 0)</p>
+  </div>
+  <div class="card">
+    <h2>1. Varredura Declarativa Soda Core (SodaCL)</h2>
+    <table>
+      <thead><tr><th>Check</th><th>Coluna</th><th>Status</th><th>Valor</th><th>Tempo</th><th>Ação</th></tr></thead>
+      <tbody><tr><td>O dataset de estabelecimentos CNPJ não pode estar vazio</td><td><code>-</code></td><td style='font-weight:700;color:#15803d'>PASS</td><td>2.00</td><td>0.00 ms</td><td>ALLOW</td></tr>
+<tr><td>Não deve haver estabelecimento duplicado (CNPJ Básico + Ordem + DV)</td><td><code>-</code></td><td style='font-weight:700;color:#15803d'>PASS</td><td>0.00</td><td>0.00 ms</td><td>ALLOW</td></tr>
+<tr><td>Validação de colunas e tipos do contrato oficial de CNPJ</td><td><code>-</code></td><td style='font-weight:700;color:#15803d'>PASS</td><td>0.00</td><td>0.00 ms</td><td>ALLOW</td></tr>
+<tr><td>CNPJ Básico (8 primeiros dígitos/caracteres) é obrigatório</td><td><code>cnpj_basico</code></td><td style='font-weight:700;color:#15803d'>PASS</td><td>0.00</td><td>0.00 ms</td><td>ALLOW</td></tr>
+<tr><td>Validação do CNPJ Básico (8 caracteres alfanuméricos/numéricos)</td><td><code>cnpj_basico</code></td><td style='font-weight:700;color:#15803d'>PASS</td><td>0.00</td><td>0.00 ms</td><td>ALLOW</td></tr>
+<tr><td>CNPJ Ordem (4 caracteres do estabelecimento) é obrigatório</td><td><code>cnpj_ordem</code></td><td style='font-weight:700;color:#15803d'>PASS</td><td>0.00</td><td>0.00 ms</td><td>ALLOW</td></tr>
+<tr><td>Validação do CNPJ Ordem (4 caracteres)</td><td><code>cnpj_ordem</code></td><td style='font-weight:700;color:#15803d'>PASS</td><td>0.00</td><td>0.00 ms</td><td>ALLOW</td></tr>
+<tr><td>CNPJ DV (2 dígitos verificadores) é obrigatório</td><td><code>cnpj_dv</code></td><td style='font-weight:700;color:#15803d'>PASS</td><td>0.00</td><td>0.00 ms</td><td>ALLOW</td></tr>
+<tr><td>Validação do CNPJ DV (2 dígitos numéricos)</td><td><code>cnpj_dv</code></td><td style='font-weight:700;color:#15803d'>PASS</td><td>0.00</td><td>0.00 ms</td><td>ALLOW</td></tr>
+<tr><td>Situação cadastral é obrigatória</td><td><code>situacao_cadastral</code></td><td style='font-weight:700;color:#15803d'>PASS</td><td>0.00</td><td>0.00 ms</td><td>ALLOW</td></tr>
+<tr><td>Situação cadastral deve pertencer ao domínio oficial (01, 02, 2, 03, 3, 04, 4, 08)</td><td><code>situacao_cadastral</code></td><td style='font-weight:700;color:#15803d'>PASS</td><td>0.00</td><td>0.00 ms</td><td>ALLOW</td></tr>
+<tr><td>Identificador Matriz/Filial deve ser 1 (Matriz) ou 2 (Filial)</td><td><code>identificador_matriz_filial</code></td><td style='font-weight:700;color:#15803d'>PASS</td><td>0.00</td><td>0.00 ms</td><td>ALLOW</td></tr></tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>2. Monitoramento Preditivo (IsolationForest — CnpjQualityPredictor)</h2>
+    <table>
+      <thead><tr><th>row_count</th><th>null_cnpj_basico_rate</th><th>invalid_format_rate</th><th>anomaly_score</th><th>Classificação</th></tr></thead>
+      <tbody><tr><td>120.0</td><td>0.0</td><td>0.0</td><td>-0.0151</td><td style='font-weight:700;color:#b91c1c'>-1 (ANOMALIA DETECTADA (Degradação severa / Desvio de padrão histórico))</td></tr></tbody>
+    </table>
+  </div>
+</body>
+</html>

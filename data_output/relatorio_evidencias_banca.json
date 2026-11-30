@@ -1,0 +1,315 @@
+{
+  "titulo": "Relatório Automático de Evidências para Banca — Framework A.L.I.C.E.",
+  "monografia": "Garantia de Qualidade e DataOps: Proposta de um Framework Adaptativo para Pipelines de Dados (Simone Pereira Pinto, USP/PECE 2026)",
+  "timestamp_utc": "2026-11-30T18:35:20.484333+00:00",
+  "exitstatus": 0,
+  "resumo": {
+    "total": 24,
+    "passed": 24,
+    "failed": 0,
+    "skipped": 0,
+    "positivos": 12,
+    "negativos": 12,
+    "taxa_sucesso_pct": 100.0,
+    "duracao_total_s": 38.1
+  },
+  "por_camada_piramide": {
+    "Intermediário + Topo (Integração E2E)": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "Base (Unitário / Sintaxe & Estrutura)": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "Base (Unitário / Configuration-as-Code)": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "Intermediário (Contrato em Runtime)": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "Intermediário (Schema Enforcement)": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "Intermediário (Completude & Circuit-Breaker)": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "Intermediário (Dimensões de Qualidade)": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "Intermediário (Consistência Cross-Field)": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "Intermediário (Produtos Gold & LGPD)": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "Topo (Observabilidade & Calibração ML)": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "Topo (Monitoramento Contínuo & ML)": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    }
+  },
+  "testes": [
+    {
+      "nodeid": "tests/test_alice_cnpj_quality.py::test_sucesso_contrato_cnpj_alfanumerico_e_numerico",
+      "name": "test_sucesso_contrato_cnpj_alfanumerico_e_numerico",
+      "outcome": "PASSED",
+      "duration_s": 12.886,
+      "camada_piramide": "Intermediário + Topo (Integração E2E)",
+      "referencia_monografia": "Seção 3.2 & 4.2 (Soda Core + CnpjQualityPredictor)",
+      "polaridade": "Positivo (Happy Path)",
+      "descricao": "Teste de Sucesso (Happy Path): - Valida registros aderentes ao contrato oficial de CNPJ (numérico legado e alfanumérico IN RFB 2.229/2024). - Confirma que o Soda Core não aciona falha (hasCheckFails == False). - Confirma que o QualityPredictorContext classifica lote saudável como normal (1)."
+    },
+    {
+      "nodeid": "tests/test_alice_cnpj_quality.py::test_insucesso_contrato_cnpj_violacao_circuit_breaker",
+      "name": "test_insucesso_contrato_cnpj_violacao_circuit_breaker",
+      "outcome": "PASSED",
+      "duration_s": 3.28,
+      "camada_piramide": "Intermediário + Topo (Integração E2E)",
+      "referencia_monografia": "Seção 3.2 & 4.2 (Soda Core + CnpjQualityPredictor)",
+      "polaridade": "Negativo (Circuit-Breaker / Fail-Fast)",
+      "descricao": "Teste de Insucesso (Circuit-Breaker / Detecção de Anomalias): - Injeta violações críticas: cnpj_basico nulo, formato inválido no DV e situação cadastral fora do domínio. - Confirma que o Soda Core bloqueia a carga (hasCheckFails == True). - Confirma que o QualityPredictorContext detecta anomalia preditiva (-1) diante de degradação severa."
+    },
+    {
+      "nodeid": "tests/test_medallion_cnpj_fake_scenarios.py::test_01a_frente1_validacao_estrutural_contratos_positivo",
+      "name": "test_01a_frente1_validacao_estrutural_contratos_positivo",
+      "outcome": "PASSED",
+      "duration_s": 0.01,
+      "camada_piramide": "Base (Unitário / Sintaxe & Estrutura)",
+      "referencia_monografia": "Seção 3.2.1 (Frente 1 — CI/CD Quality Gate)",
+      "polaridade": "Positivo (Happy Path)",
+      "descricao": "[Positivo] Contratos YAML e JSON possuem sintaxe válida, sem cirílico e com chaves obrigatórias."
+    },
+    {
+      "nodeid": "tests/test_medallion_cnpj_fake_scenarios.py::test_01b_frente1_validacao_estrutural_contratos_negativo",
+      "name": "test_01b_frente1_validacao_estrutural_contratos_negativo",
+      "outcome": "PASSED",
+      "duration_s": 0.001,
+      "camada_piramide": "Base (Unitário / Sintaxe & Estrutura)",
+      "referencia_monografia": "Seção 3.2.1 (Frente 1 — CI/CD Quality Gate)",
+      "polaridade": "Negativo (Circuit-Breaker / Fail-Fast)",
+      "descricao": "[Negativo] Contrato YAML malformado (sem 'checks for' ou com cirílico) e JSON incompleto são rejeitados."
+    },
+    {
+      "nodeid": "tests/test_medallion_cnpj_fake_scenarios.py::test_02a_cac_reprodutibilidade_ambientes_positivo",
+      "name": "test_02a_cac_reprodutibilidade_ambientes_positivo",
+      "outcome": "PASSED",
+      "duration_s": 2.26,
+      "camada_piramide": "Base (Unitário / Configuration-as-Code)",
+      "referencia_monografia": "Seção 2.5 (CaC: Reprodutibilidade & Versionamento)",
+      "polaridade": "Positivo (Happy Path)",
+      "descricao": "[Positivo] O mesmo contrato YAML aplicado em 'dev' e 'homolog' produz resultados idênticos."
+    },
+    {
+      "nodeid": "tests/test_medallion_cnpj_fake_scenarios.py::test_02b_cac_divergencia_configuracao_sem_versionamento_negativo",
+      "name": "test_02b_cac_divergencia_configuracao_sem_versionamento_negativo",
+      "outcome": "PASSED",
+      "duration_s": 1.498,
+      "camada_piramide": "Base (Unitário / Configuration-as-Code)",
+      "referencia_monografia": "Seção 2.5 (CaC: Reprodutibilidade & Versionamento)",
+      "polaridade": "Negativo (Circuit-Breaker / Fail-Fast)",
+      "descricao": "[Negativo] Simula desvio de configuração (regra mais restritiva sem CaC) gerando divergência entre ambientes."
+    },
+    {
+      "nodeid": "tests/test_medallion_cnpj_fake_scenarios.py::test_03a_poc_baseline_numerico_positivo",
+      "name": "test_03a_poc_baseline_numerico_positivo",
+      "outcome": "PASSED",
+      "duration_s": 1.16,
+      "camada_piramide": "Intermediário (Contrato em Runtime)",
+      "referencia_monografia": "Seção 3.3 (PoC — Baseline Numérico RFB)",
+      "polaridade": "Positivo (Happy Path)",
+      "descricao": "[Positivo] Carga histórica exclusivamente numérica (14 posições) passa em todos os 12 checks."
+    },
+    {
+      "nodeid": "tests/test_medallion_cnpj_fake_scenarios.py::test_03b_poc_baseline_numerico_truncado_negativo",
+      "name": "test_03b_poc_baseline_numerico_truncado_negativo",
+      "outcome": "PASSED",
+      "duration_s": 1.195,
+      "camada_piramide": "Intermediário (Contrato em Runtime)",
+      "referencia_monografia": "Seção 3.3 (PoC — Baseline Numérico RFB)",
+      "polaridade": "Negativo (Circuit-Breaker / Fail-Fast)",
+      "descricao": "[Negativo] CNPJ numérico truncado (6 dígitos em vez de 8 na raiz) é reprovado pela regex."
+    },
+    {
+      "nodeid": "tests/test_medallion_cnpj_fake_scenarios.py::test_04a_transicao_cnpj_alfanumerico_positivo",
+      "name": "test_04a_transicao_cnpj_alfanumerico_positivo",
+      "outcome": "PASSED",
+      "duration_s": 1.276,
+      "camada_piramide": "Intermediário (Contrato em Runtime)",
+      "referencia_monografia": "Seção 3.3 / IN RFB nº 2.229/2024 (CNPJ Alfanumérico)",
+      "polaridade": "Positivo (Happy Path)",
+      "descricao": "[Positivo] Coexistência de CNPJs numéricos e alfanuméricos higienizados como STRING passa sem perdas."
+    },
+    {
+      "nodeid": "tests/test_medallion_cnpj_fake_scenarios.py::test_04b_transicao_cnpj_alfanumerico_cast_bigint_destrutivo_negativo",
+      "name": "test_04b_transicao_cnpj_alfanumerico_cast_bigint_destrutivo_negativo",
+      "outcome": "PASSED",
+      "duration_s": 1.394,
+      "camada_piramide": "Intermediário (Contrato em Runtime)",
+      "referencia_monografia": "Seção 3.3 / IN RFB nº 2.229/2024 (CNPJ Alfanumérico)",
+      "polaridade": "Negativo (Circuit-Breaker / Fail-Fast)",
+      "descricao": "[Negativo] Simula o bug de cast('bigint') na Silver: CNPJ alfanumérico vira NULL e aciona Circuit-Breaker."
+    },
+    {
+      "nodeid": "tests/test_medallion_cnpj_fake_scenarios.py::test_05a_schema_enforcement_tipagem_string_positivo",
+      "name": "test_05a_schema_enforcement_tipagem_string_positivo",
+      "outcome": "PASSED",
+      "duration_s": 0.073,
+      "camada_piramide": "Intermediário (Schema Enforcement)",
+      "referencia_monografia": "Seção 4.0 (Experimento de Regressão — Tipagem BIGINT vs STRING)",
+      "polaridade": "Positivo (Happy Path)",
+      "descricao": "[Positivo] Tabela com cnpj_basico tipado como STRING é aprovada pelo Schema Enforcement."
+    },
+    {
+      "nodeid": "tests/test_medallion_cnpj_fake_scenarios.py::test_05b_schema_enforcement_tipagem_inteiro_legada_negativo",
+      "name": "test_05b_schema_enforcement_tipagem_inteiro_legada_negativo",
+      "outcome": "PASSED",
+      "duration_s": 0.073,
+      "camada_piramide": "Intermediário (Schema Enforcement)",
+      "referencia_monografia": "Seção 4.0 (Experimento de Regressão — Tipagem BIGINT vs STRING)",
+      "polaridade": "Negativo (Circuit-Breaker / Fail-Fast)",
+      "descricao": "[Negativo] Tabela legada com cnpj_basico tipado como BIGINT falha no Schema Enforcement."
+    },
+    {
+      "nodeid": "tests/test_medallion_cnpj_fake_scenarios.py::test_06a_completude_chaves_criticas_positivo",
+      "name": "test_06a_completude_chaves_criticas_positivo",
+      "outcome": "PASSED",
+      "duration_s": 0.827,
+      "camada_piramide": "Intermediário (Completude & Circuit-Breaker)",
+      "referencia_monografia": "Seção 4.1 / Quadro 6 (Reprodução PR #3 — cnpj_basico nulo)",
+      "polaridade": "Positivo (Happy Path)",
+      "descricao": "[Positivo] Lote sem valores nulos nas chaves críticas passa na dimensão de Completude."
+    },
+    {
+      "nodeid": "tests/test_medallion_cnpj_fake_scenarios.py::test_06b_reproducao_pr3_quadro6_cnpj_nulo_negativo",
+      "name": "test_06b_reproducao_pr3_quadro6_cnpj_nulo_negativo",
+      "outcome": "PASSED",
+      "duration_s": 0.958,
+      "camada_piramide": "Intermediário (Completude & Circuit-Breaker)",
+      "referencia_monografia": "Seção 4.1 / Quadro 6 (Reprodução PR #3 — cnpj_basico nulo)",
+      "polaridade": "Negativo (Circuit-Breaker / Fail-Fast)",
+      "descricao": "[Negativo] 1 único registro nulo em cnpj_basico (caso PR #3 / Quadro 6) aciona Circuit-Breaker."
+    },
+    {
+      "nodeid": "tests/test_medallion_cnpj_fake_scenarios.py::test_07a_unicidade_validade_dominio_e_razoabilidade_positivo",
+      "name": "test_07a_unicidade_validade_dominio_e_razoabilidade_positivo",
+      "outcome": "PASSED",
+      "duration_s": 0.747,
+      "camada_piramide": "Intermediário (Dimensões de Qualidade)",
+      "referencia_monografia": "Seção 2.3 (Unicidade, Validade, Razoabilidade)",
+      "polaridade": "Positivo (Happy Path)",
+      "descricao": "[Positivo] Lote não-vazio, único, com DV numérico e códigos oficiais RFB passa integralmente."
+    },
+    {
+      "nodeid": "tests/test_medallion_cnpj_fake_scenarios.py::test_07b_unicidade_validade_dominio_e_razoabilidade_negativo",
+      "name": "test_07b_unicidade_validade_dominio_e_razoabilidade_negativo",
+      "outcome": "PASSED",
+      "duration_s": 2.657,
+      "camada_piramide": "Intermediário (Dimensões de Qualidade)",
+      "referencia_monografia": "Seção 2.3 (Unicidade, Validade, Razoabilidade)",
+      "polaridade": "Negativo (Circuit-Breaker / Fail-Fast)",
+      "descricao": "[Negativo] Carga vazia (row_count=0) e lote com duplicidade, DV alfabético e domínios inválidos falham."
+    },
+    {
+      "nodeid": "tests/test_medallion_cnpj_fake_scenarios.py::test_08a_consistencia_cross_field_e_integridade_referencial_positivo",
+      "name": "test_08a_consistencia_cross_field_e_integridade_referencial_positivo",
+      "outcome": "PASSED",
+      "duration_s": 0.767,
+      "camada_piramide": "Intermediário (Consistência Cross-Field)",
+      "referencia_monografia": "Seção 2.3 (Consistência & Integridade Referencial)",
+      "polaridade": "Positivo (Happy Path)",
+      "descricao": "[Positivo] 100% dos estabelecimentos possuem empresa pai e datas consistentes."
+    },
+    {
+      "nodeid": "tests/test_medallion_cnpj_fake_scenarios.py::test_08b_consistencia_cross_field_e_registros_orfaos_negativo",
+      "name": "test_08b_consistencia_cross_field_e_registros_orfaos_negativo",
+      "outcome": "PASSED",
+      "duration_s": 0.622,
+      "camada_piramide": "Intermediário (Consistência Cross-Field)",
+      "referencia_monografia": "Seção 2.3 (Consistência & Integridade Referencial)",
+      "polaridade": "Negativo (Circuit-Breaker / Fail-Fast)",
+      "descricao": "[Negativo] Detecta estabelecimento órfão sem empresa correspondente e data de situação anterior à abertura."
+    },
+    {
+      "nodeid": "tests/test_medallion_cnpj_fake_scenarios.py::test_09a_produtos_gold_360_qsa_lgpd_e_score_pj_positivo",
+      "name": "test_09a_produtos_gold_360_qsa_lgpd_e_score_pj_positivo",
+      "outcome": "PASSED",
+      "duration_s": 0.746,
+      "camada_piramide": "Intermediário (Produtos Gold & LGPD)",
+      "referencia_monografia": "Seção 3.4.2 Quadro 4 & 3.4.3 Quadro 5 (360, QSA LGPD, Score PJ)",
+      "polaridade": "Positivo (Happy Path)",
+      "descricao": "[Positivo] Os 3 produtos Gold contratados passam em regex 14 dígitos, SHA-256 LGPD e domínios de risco."
+    },
+    {
+      "nodeid": "tests/test_medallion_cnpj_fake_scenarios.py::test_09b_produtos_gold_violacao_lgpd_e_score_invalido_negativo",
+      "name": "test_09b_produtos_gold_violacao_lgpd_e_score_invalido_negativo",
+      "outcome": "PASSED",
+      "duration_s": 0.854,
+      "camada_piramide": "Intermediário (Produtos Gold & LGPD)",
+      "referencia_monografia": "Seção 3.4.2 Quadro 4 & 3.4.3 Quadro 5 (360, QSA LGPD, Score PJ)",
+      "polaridade": "Negativo (Circuit-Breaker / Fail-Fast)",
+      "descricao": "[Negativo] CPF exposto sem hash SHA-256 no QSA e categoria de risco inválida no Score PJ são bloqueados."
+    },
+    {
+      "nodeid": "tests/test_medallion_cnpj_fake_scenarios.py::test_10a_observabilidade_e_calibracao_ml_positivo",
+      "name": "test_10a_observabilidade_e_calibracao_ml_positivo",
+      "outcome": "PASSED",
+      "duration_s": 4.352,
+      "camada_piramide": "Topo (Observabilidade & Calibração ML)",
+      "referencia_monografia": "Seção 3.2.2 (Frente 2 — RandomForest sobre logs Soda Core)",
+      "polaridade": "Positivo (Happy Path)",
+      "descricao": "[Positivo] Logs do Soda Core são convertidos em DataFrame estruturado e calibrados via RandomForest."
+    },
+    {
+      "nodeid": "tests/test_medallion_cnpj_fake_scenarios.py::test_10b_observabilidade_predicao_sem_treino_previo_negativo",
+      "name": "test_10b_observabilidade_predicao_sem_treino_previo_negativo",
+      "outcome": "PASSED",
+      "duration_s": 0.04,
+      "camada_piramide": "Topo (Observabilidade & Calibração ML)",
+      "referencia_monografia": "Seção 3.2.2 (Frente 2 — RandomForest sobre logs Soda Core)",
+      "polaridade": "Negativo (Circuit-Breaker / Fail-Fast)",
+      "descricao": "[Negativo] Invocar predict_accuracy() antes de train_model() falha de forma explícita (fail-fast)."
+    },
+    {
+      "nodeid": "tests/test_medallion_cnpj_fake_scenarios.py::test_11a_monitoramento_continuo_isolation_forest_lote_saudavel_positivo",
+      "name": "test_11a_monitoramento_continuo_isolation_forest_lote_saudavel_positivo",
+      "outcome": "PASSED",
+      "duration_s": 0.226,
+      "camada_piramide": "Topo (Monitoramento Contínuo & ML)",
+      "referencia_monografia": "Seção 3.2.2 / 4.2 (IsolationForest — Detecção de Anomalias)",
+      "polaridade": "Positivo (Happy Path)",
+      "descricao": "[Positivo] Lote saudável com volumetria e taxas compatíveis com o histórico recebe classe normal (1)."
+    },
+    {
+      "nodeid": "tests/test_medallion_cnpj_fake_scenarios.py::test_11b_monitoramento_continuo_isolation_forest_lote_degradado_negativo",
+      "name": "test_11b_monitoramento_continuo_isolation_forest_lote_degradado_negativo",
+      "outcome": "PASSED",
+      "duration_s": 0.2,
+      "camada_piramide": "Topo (Monitoramento Contínuo & ML)",
+      "referencia_monografia": "Seção 3.2.2 / 4.2 (IsolationForest — Detecção de Anomalias)",
+      "polaridade": "Negativo (Circuit-Breaker / Fail-Fast)",
+      "descricao": "[Negativo] Lote degradado (queda volumétrica + alta taxa de nulos/erros) é sinalizado como anomalia (-1)."
+    }
+  ]
+}

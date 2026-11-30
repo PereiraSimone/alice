@@ -14,8 +14,8 @@ class Config:
         try:
             # ==============================================================================
             # CORREÇÃO: lógica para ler apenas arquivos locais,
-            # que é o  caso de uso dentro do contêiner.
-            # O 'import requests' e a lógica de HTTP foram removidos.
+            # que é o caso de uso dentro do contêiner.
+            # O 'import requests' e a lógica de HTTP removidos.
             # ==============================================================================
             with open(self.config_path, 'r', encoding='utf-8') as file:
                 config = json.load(file)

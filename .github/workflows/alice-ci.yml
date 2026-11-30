@@ -1,0 +1,89 @@
+name: "A.L.I.C.E. DataOps CI - Frente 1 (Docker Quality Gate)"
+
+on:
+  push:
+    branches:
+      - main
+      - homolog
+  pull_request:
+    branches:
+      - main
+      - homolog
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  frente1-quality-gate-docker:
+    name: "Frente 1 | 24 Cenários Fakes (Docker + PySpark + Soda Core + IsolationForest)"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: "Checkout do Repositório"
+        uses: actions/checkout@v4
+
+      - name: "Executar Suíte Completa (24 testes) no Container Docker"
+        run: |
+          mkdir -p data_output
+          docker compose run --rm --build alice-tests
+
+      - name: "Publicar Relatório Automático de Evidências da Banca (HTML + JSON)"
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: alice-relatorio-evidencias-banca
+          path: |
+            data_output/relatorio_evidencias_banca.html
+            data_output/relatorio_evidencias_banca.json
+          retention-days: 30
+
+  frente1-quadro6-auditoria:
+    name: "Frente 1 | Auditoria Quadro 6 (App Analyses)"
+    runs-on: ubuntu-latest
+    needs: frente1-quality-gate-docker
+
+    steps:
+      - name: "Checkout do Repositório"
+        uses: actions/checkout@v4
+
+      - name: "Executar Auditoria Quadro 6 via Docker"
+        run: |
+          mkdir -p data_output/execution_result
+          docker compose up --build --abort-on-container-exit alice-data-quality-framework
+
+      - name: "Publicar Evidências do Quadro 6 (HTML + JSON)"
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: alice-quadro6-auditoria
+          path: |
+            data_output/execution_result/quadro6_auditoria_alice.html
+            data_output/execution_result/quadro6_auditoria_alice.json
+          retention-days: 30
+
+  build-databricks-wheel:
+    name: "Empacotar Wheel (alice_dq_engine) para Cluster Databricks"
+    runs-on: ubuntu-latest
+    needs: frente1-quality-gate-docker
+
+    steps:
+      - name: "Checkout do Repositório"
+        uses: actions/checkout@v4
+
+      - name: "Configurar Python 3.10"
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: "Gerar pacote .whl"
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build --wheel
+
+      - name: "Publicar Wheel para Instalação no Databricks"
+        uses: actions/upload-artifact@v4
+        with:
+          name: alice-dq-engine-wheel
+          path: dist/*.whl
+          retention-days: 30

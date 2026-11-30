@@ -46,9 +46,6 @@
     { "active": true, "validation_name": "[ERRO] Coluna Inexistente", "validation_type": "DataCompleteness", "metric": "percent_null_fields", "column": "COLUNA_FANTASMA", "threshold_fail": 1.0 },
     { "active": true, "validation_name": "[ERRO] Métrica Inexistente", "validation_type": "Bulk", "metric": "metrica_que_nao_existe", "alert_level": "ERROR" },
     { "active": true, "validation_name": "[ERRO] Tipo de Métrica Numérica em Coluna de Texto", "validation_type": "DataDistribution", "metric": "mean", "column": "Razao_Social" },
-    { "active": true, "validation_name": "[ERRO] Argumento Obrigatório em Falta", "validation_type": "DataValidity", "metric": "verify_date_format_percentage", "column": "Data_Registro_ANS", "args": {}, "threshold_success": 100.0 },
-    {metricas de versionamento - validar se campo existe ou nao com time travel, valida o que entou e o que saiu, mostra qual o snapshot o campo entrou e qual snapshot o campo saiu}}
-    
-...........................................
+    { "active": true, "validation_name": "[ERRO] Argumento Obrigatório em Falta", "validation_type": "DataValidity", "metric": "verify_date_format_percentage", "column": "Data_Registro_ANS", "args": {}, "threshold_success": 100.0 }
   ]
 }
