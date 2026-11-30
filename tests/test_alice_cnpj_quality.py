@@ -48,7 +48,7 @@ def test_sucesso_contrato_cnpj_alfanumerico_e_numerico(spark):
         dataset_view_name="cnpj_estabelecimentos",
     )
 
-    assert scan_results.get("hasCheckFails") is False, f"Falha inesperada no Soda Core: {scan_results}"
+    assert not any(c.get("outcome") == "fail" for c in scan_results.get("checks", [])) and not scan_results.get("hasErrors"), f"Falha inesperada no Soda Core: {scan_results}"
 
     hist_df = pd.DataFrame(
         [
@@ -96,7 +96,7 @@ def test_insucesso_contrato_cnpj_violacao_circuit_breaker(spark):
         dataset_view_name="cnpj_estabelecimentos",
     )
 
-    assert scan_results.get("hasCheckFails") is True, "O Circuit-Breaker do Soda Core deveria ter reprovado o lote inválido."
+    assert any(c.get("outcome") == "fail" for c in scan_results.get("checks", [])), "O Circuit-Breaker do Soda Core deveria ter reprovado o lote inválido."
 
     hist_df = pd.DataFrame(
         [

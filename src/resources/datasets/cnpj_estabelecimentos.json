@@ -1,0 +1,174 @@
+{
+  "dataset": "cnpj_estabelecimentos",
+  "description": "Suite de validação declarativa A.L.I.C.E. para a base oficial de Estabelecimentos do CNPJ (Receita Federal), alinhada ao contrato soda_checks/cnpj_estabelecimentos_checks.yaml e suporte ao padrão alfanumérico (IN RFB nº 2.229/2024).",
+  "source_path": "/app/data/cnpj_estabelecimentos.csv",
+  "format": ["csv"],
+  "options": {
+    "header": false,
+    "delimiter": ";",
+    "encoding": "ISO-8859-1"
+  },
+  "schema": {
+    "active": true,
+    "type": "json",
+    "path": "/app/src/resources/schemas/schema_cnpj_estabelecimentos.json"
+  },
+  "validations": [
+    {
+      "active": true,
+      "validation_name": "Bulk - O dataset de estabelecimentos CNPJ não pode estar vazio",
+      "validation_type": "Bulk",
+      "metric": "count_registers",
+      "threshold_success": 1.0,
+      "alert_level": "CRITICAL"
+    },
+    {
+      "active": true,
+      "validation_name": "Completeness - CNPJ Básico (8 primeiros dígitos/caracteres) é obrigatório",
+      "validation_type": "DataCompleteness",
+      "metric": "percent_null_fields",
+      "column": "cnpj_basico",
+      "threshold_fail": 0.0,
+      "alert_level": "CRITICAL"
+    },
+    {
+      "active": true,
+      "validation_name": "Completeness - CNPJ Ordem (4 caracteres do estabelecimento) é obrigatório",
+      "validation_type": "DataCompleteness",
+      "metric": "percent_null_fields",
+      "column": "cnpj_ordem",
+      "threshold_fail": 0.0,
+      "alert_level": "CRITICAL"
+    },
+    {
+      "active": true,
+      "validation_name": "Completeness - CNPJ DV (2 dígitos verificadores) é obrigatório",
+      "validation_type": "DataCompleteness",
+      "metric": "percent_null_fields",
+      "column": "cnpj_dv",
+      "threshold_fail": 0.0,
+      "alert_level": "CRITICAL"
+    },
+    {
+      "active": true,
+      "validation_name": "Completeness - Situação cadastral é obrigatória",
+      "validation_type": "DataCompleteness",
+      "metric": "percent_null_fields",
+      "column": "situacao_cadastral",
+      "threshold_fail": 0.0,
+      "alert_level": "CRITICAL"
+    },
+    {
+      "active": true,
+      "validation_name": "Completeness - UF não pode ser nula",
+      "validation_type": "DataCompleteness",
+      "metric": "percent_null_fields",
+      "column": "uf",
+      "threshold_fail": 0.0
+    },
+    {
+      "active": true,
+      "validation_name": "Consistency - Unicidade composta do estabelecimento (cnpj_basico, cnpj_ordem, cnpj_dv)",
+      "validation_type": "DataConsistency",
+      "metric": "uniqueness_consistency_percentage",
+      "args": {
+        "columns": ["cnpj_basico", "cnpj_ordem", "cnpj_dv"]
+      },
+      "threshold_success": 100.0,
+      "alert_level": "CRITICAL"
+    },
+    {
+      "active": true,
+      "validation_name": "Validity - Validação do CNPJ Básico (8 caracteres alfanuméricos/numéricos)",
+      "validation_type": "DataValidity",
+      "metric": "regex_grip_percentage",
+      "column": "cnpj_basico",
+      "args": {
+        "pattern": "^[A-Z0-9]{8}$"
+      },
+      "threshold_success": 100.0,
+      "alert_level": "CRITICAL"
+    },
+    {
+      "active": true,
+      "validation_name": "Validity - Validação do CNPJ Ordem (4 caracteres alfanuméricos/numéricos)",
+      "validation_type": "DataValidity",
+      "metric": "regex_grip_percentage",
+      "column": "cnpj_ordem",
+      "args": {
+        "pattern": "^[A-Z0-9]{4}$"
+      },
+      "threshold_success": 100.0,
+      "alert_level": "CRITICAL"
+    },
+    {
+      "active": true,
+      "validation_name": "Validity - Validação do CNPJ DV (2 dígitos numéricos)",
+      "validation_type": "DataValidity",
+      "metric": "regex_grip_percentage",
+      "column": "cnpj_dv",
+      "args": {
+        "pattern": "^[0-9]{2}$"
+      },
+      "threshold_success": 100.0,
+      "alert_level": "CRITICAL"
+    },
+    {
+      "active": true,
+      "validation_name": "Validity - Situação cadastral deve pertencer ao domínio oficial (01, 02, 2, 03, 3, 04, 4, 08)",
+      "validation_type": "DataValidity",
+      "metric": "check_domain_values_percentage",
+      "column": "situacao_cadastral",
+      "args": {
+        "valid_values": ["01", "02", "2", "03", "3", "04", "4", "08"]
+      },
+      "threshold_success": 100.0,
+      "alert_level": "CRITICAL"
+    },
+    {
+      "active": true,
+      "validation_name": "Validity - Identificador Matriz/Filial deve ser 1 (Matriz) ou 2 (Filial)",
+      "validation_type": "DataValidity",
+      "metric": "check_domain_values_percentage",
+      "column": "identificador_matriz_filial",
+      "args": {
+        "valid_values": ["1", "2"]
+      },
+      "threshold_success": 100.0,
+      "alert_level": "CRITICAL"
+    },
+    {
+      "active": true,
+      "validation_name": "Validity - Formato da UF (2 letras maiúsculas)",
+      "validation_type": "DataValidity",
+      "metric": "regex_grip_percentage",
+      "column": "uf",
+      "args": {
+        "pattern": "^[A-Z]{2}$"
+      },
+      "threshold_success": 100.0
+    },
+    {
+      "active": true,
+      "validation_name": "Validity - Data de início de atividade no formato yyyyMMdd",
+      "validation_type": "DataValidity",
+      "metric": "verify_date_format_percentage",
+      "column": "data_inicio_atividade",
+      "args": {
+        "date_format": "yyyyMMdd"
+      },
+      "threshold_success": 99.0
+    },
+    {
+      "active": true,
+      "validation_name": "Validity - CEP deve ser numérico (8 dígitos)",
+      "validation_type": "DataValidity",
+      "metric": "regex_grip_percentage",
+      "column": "cep",
+      "args": {
+        "pattern": "^[0-9]{8}$"
+      },
+      "threshold_success": 95.0
+    }
+  ]
+}
