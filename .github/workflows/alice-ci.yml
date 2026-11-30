@@ -25,7 +25,8 @@ jobs:
 
       - name: "Executar Suíte Completa (24 testes) no Container Docker"
         run: |
-          mkdir -p data_output
+          mkdir -p data_output/execution_result
+          chmod -R 777 data_output
           docker compose run --rm --build alice-tests
 
       - name: "Publicar Relatório Automático de Evidências da Banca (HTML + JSON)"
@@ -50,6 +51,7 @@ jobs:
       - name: "Executar Auditoria Quadro 6 via Docker"
         run: |
           mkdir -p data_output/execution_result
+          chmod -R 777 data_output
           docker compose up --build --abort-on-container-exit alice-data-quality-framework
 
       - name: "Publicar Evidências do Quadro 6 (HTML + JSON)"
